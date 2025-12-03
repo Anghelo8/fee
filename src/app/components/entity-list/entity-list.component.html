@@ -1,0 +1,32 @@
+<!-- src/app/components/entity-list/entity-list.component.html -->
+<div class="container">
+  <h1>📦 {{ plural }}</h1>
+  
+  <button (click)="router.navigate(['/', entityName, 'nuevo'])" class="btn btn-primary">
+    ➕ Nuevo {{ label }}
+  </button>
+
+  <div class="card" *ngFor="let item of items">
+    <div class="card-header">
+      <strong>{{ getValue(item, fields[0]?.key || 'id') }}</strong>
+      <span class="badge" [class.badge-success]="item.activo" [class.badge-danger]="!item.activo">
+        {{ getValue(item, 'activo') }}
+      </span>
+    </div>
+    <div class="card-body">
+      <div *ngFor="let field of fields.slice(1)">
+        <strong>{{ field.label }}:</strong> {{ getValue(item, field.key) }}
+      </div>
+      
+      <div class="card-actions">
+        <button (click)="onEdit(item)" class="btn btn-warning">✏️ Editar</button>
+        <button (click)="onDelete(item)" [disabled]="!item.activo" class="btn btn-danger">🗑️ Eliminar</button>
+        <button (click)="onRestore(item)" *ngIf="!item.activo" class="btn btn-success">✅ Restaurar</button>
+      </div>
+    </div>
+  </div>
+
+  <p *ngIf="items.length === 0" class="empty-state">
+    No hay {{ plural.toLowerCase() }}.
+  </p>
+</div>

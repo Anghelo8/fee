@@ -1,0 +1,18 @@
+<form (ngSubmit)="onSubmit()" style="max-width: 600px; margin: 0 auto;">
+  <div class="form-group" *ngFor="let field of fields">
+    <label>{{ field.label }} {{ field.required ? '*' : '' }}</label>
+    <input *ngIf="field.type === 'text' || field.type === 'number'"
+           [(ngModel)]="data[field.key]"
+           [name]="field.key"
+           [type]="field.type"
+           [required]="field.required ?? false"
+           class="form-control" />
+    <input *ngIf="field.type === 'date'"
+           [(ngModel)]="data[field.key]"
+           [name]="field.key"
+           type="date"
+           [required]="field.required ?? false"
+           class="form-control" />
+  </div>
+  <button type="submit" class="btn-save">Guardar</button>
+</form>
